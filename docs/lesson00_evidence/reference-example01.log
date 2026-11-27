@@ -1,0 +1,37 @@
+ȫ���������״��(73080, 13)��SYN001 ����״��(1827, 13)
+      date symbol      open      high       low     close
+2019-01-01 SYN001 26.467517 26.762486 25.952137 26.327305
+2019-01-02 SYN001 26.451148 26.534078 25.435505 25.554247
+2019-01-03 SYN001 25.370126 26.501788 25.324328 26.411261
+2019-01-04 SYN001 26.392836 26.855037 26.208771 26.475599
+2019-01-07 SYN001 26.709078 26.881405 25.805156 26.055965
+
+ÿ�е��������ͣ�
+date            datetime64[us]
+symbol                  string
+open                   float64
+high                   float64
+low                    float64
+close                  float64
+adj_open               float64
+adj_close              float64
+volume                 float64
+turnover               float64
+can_buy                   bool
+can_sell                  bool
+status_known              bool
+
+��һ�е�ȫ���ֶΣ�
+date            2019-01-01 00:00:00
+symbol                       SYN001
+open                      26.467517
+high                      26.762486
+low                       25.952137
+close                     26.327305
+adj_open                  26.467517
+adj_close                 26.327305
+volume               3348167.855551
+turnover                   0.016741
+can_buy                        True
+can_sell                       True
+status_known                   True
