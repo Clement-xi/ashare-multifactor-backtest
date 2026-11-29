@@ -1,0 +1,65 @@
+
+from pathlib import Path
+import pandas as pd
+
+# 1. 读取个人行情数据
+project_dir = Path(__file__).resolve().parent
+data_path = project_dir / "股票每日行情表.xlsx"
+
+prices = pd.read_excel(
+    data_path,
+    dtype={"symbol": "string"},
+    parse_dates=["date"]
+)
+
+# 2. 筛选一只股票，并按日期排序
+symbol = "000001"
+
+stock = prices.loc[prices["symbol"] == symbol].copy()
+stock = stock.sort_values("date").reset_index(drop=True)
+
+# 3. 检查行情日期是否连续（以个人数据中的交易记录为准）
+print("股票代码：", symbol)
+print("行情记录数：", len(stock))
+print("日期范围：", stock["date"].min(), "至", stock["date"].max())
+
+# 4. 计算简单日收益率
+stock["prev_adj_close"] = stock["adj_close"].shift(1)
+
+stock["daily_return"] = (
+    stock["adj_close"] / stock["prev_adj_close"] - 1
+)
+
+# 转换为百分数，仅用于展示
+stock["daily_return_pct"] = stock["daily_return"] * 100
+
+# 5. 使用 pandas 的 pct_change() 交叉验证
+stock["return_shortcut"] = stock["adj_close"].pct_change(
+    fill_method=None
+)
+
+max_difference = (
+    stock["daily_return"] - stock["return_shortcut"]
+).abs().max()
+
+# 6. 输出前六行结果
+print("\n前六行日收益率：")
+print(
+    stock[
+        [
+            "date",
+            "adj_close",
+            "prev_adj_close",
+            "daily_return",
+            "daily_return_pct"
+        ]
+    ].head(6).to_string(index=False)
+)
+
+# 7. 输出检查结果
+print("\n收益率检查：")
+print("日收益缺失数：", stock["daily_return"].isna().sum())
+print("可计算收益数量：", stock["daily_return"].notna().sum())
+print("两种计算方法最大差异：", max_difference)
+
+print("\n第02课完成！")
