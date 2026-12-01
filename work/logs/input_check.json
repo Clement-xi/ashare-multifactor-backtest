@@ -1,0 +1,7 @@
+{
+  "status": "通过",
+  "version": "QTP1-MARKET-FILES-1.0.0",
+  "manifest_sha256": "2bc3d368c5eb9228de256ea228a942374c6e1b9010ebe762b910fe84793482cf",
+  "verified_files": 11,
+  "note": "对照负责人外部摘要验证已列文件的字节。个人work输出不参与核验；不证明实际分析所用输入或独立完成情况。"
+}

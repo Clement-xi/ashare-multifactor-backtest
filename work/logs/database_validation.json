@@ -1,0 +1,39 @@
+{
+  "price_rows": 50927,
+  "universe_rows": 50970,
+  "calendar_rows": 1699,
+  "symbols": 30,
+  "price_duplicate_groups": 0,
+  "universe_duplicate_groups": 0,
+  "turnover_null": 0,
+  "unknown_status": 50927,
+  "ineligible_rows": 6,
+  "calendar_price_grid_missing": 43,
+  "eligible_missing_price": 37,
+  "date_range": [
+    "2019-01-02",
+    "2025-12-31"
+  ],
+  "integrity_check": "ok",
+  "tables": {
+    "trading_calendar": "CREATE TABLE trading_calendar (\n                    date TEXT PRIMARY KEY NOT NULL\n                )",
+    "stock_prices": "CREATE TABLE stock_prices (\n                    date TEXT NOT NULL,\n                    symbol TEXT NOT NULL,\n                    open REAL NOT NULL CHECK(open > 0),\n                    high REAL NOT NULL CHECK(high > 0),\n                    low REAL NOT NULL CHECK(low > 0),\n                    close REAL NOT NULL CHECK(close > 0),\n                    adj_open REAL NOT NULL CHECK(adj_open > 0),\n                    adj_close REAL NOT NULL CHECK(adj_close > 0),\n                    volume REAL NOT NULL CHECK(volume >= 0),\n                    turnover REAL,\n                    can_buy INTEGER NOT NULL CHECK(can_buy IN (0,1)),\n                    can_sell INTEGER NOT NULL CHECK(can_sell IN (0,1)),\n                    status_known INTEGER NOT NULL CHECK(status_known IN (0,1)),\n                    PRIMARY KEY (date, symbol),\n                    FOREIGN KEY (date) REFERENCES trading_calendar(date)\n                )",
+    "stock_universe": "CREATE TABLE stock_universe (\n                    date TEXT NOT NULL,\n                    symbol TEXT NOT NULL,\n                    eligible INTEGER NOT NULL CHECK(eligible IN (0,1)),\n                    PRIMARY KEY (date, symbol),\n                    FOREIGN KEY (date) REFERENCES trading_calendar(date)\n                )"
+  },
+  "expected_match": {
+    "price_rows": true,
+    "universe_rows": true,
+    "calendar_rows": true,
+    "symbols": true,
+    "price_duplicate_groups": true,
+    "universe_duplicate_groups": true,
+    "turnover_null": true,
+    "unknown_status": true,
+    "ineligible_rows": true,
+    "calendar_price_grid_missing": true,
+    "eligible_missing_price": true,
+    "date_range": true,
+    "integrity_check": true
+  },
+  "all_expected_match": true
+}

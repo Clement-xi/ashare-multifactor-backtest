@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "input_version": "QTP1-MARKET-FILES-1.0.0",
+  "input_sha256": {
+    "prices.csv": "4473e5398f359f0cf2f24f7b28034ea16bd1159835df25ab6c7f80698bff9e5c",
+    "calendar.csv": "137caeef2aa775e2c4a09dc03d836f0cd1c96378c1ff2e384fd6d666a6a179e1",
+    "universe.csv": "8916ce3e8a7711ef2dda8577ea8fa2cc849eaf528f5412b70fc1ac7f505c9d45"
+  },
+  "row_counts": {
+    "stock_prices": 50927,
+    "stock_universe": 50970,
+    "trading_calendar": 1699
+  },
+  "symbol_count": 30,
+  "sqlite_integrity_check": "ok",
+  "database": "D:\\����ѧϰ\\a�ɶ�����\\work\\market.sqlite"
+}
