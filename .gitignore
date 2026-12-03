@@ -1,4 +1,9 @@
 .venv/
+legacy_excel/
+market_v1.0.0/
+*.xlsx
+*.xls
+*.xlsm
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -16,3 +21,13 @@ __pycache__/
 *.7z
 *.tar
 *.tar.gz
+/runs/sqlite_lessons/
+
+# Local lesson result files are reproducible and are not repository inputs.
+/my_cross_section_ranking.csv
+/my_cumulative_returns.csv
+/my_drawdown.csv
+/my_drawdown.png
+/my_forward_returns_rank_ic.csv
+/my_momentum_factor.csv
+/my_momentum_history.csv
