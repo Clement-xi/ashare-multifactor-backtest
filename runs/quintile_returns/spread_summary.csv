@@ -1,0 +1,4 @@
+split,n_months,mean_spread,spread_std,positive_months,positive_share,increasing_group_means
+development,34,-0.003548335695347366,0.07705455135209936,15,0.4411764705882353,False
+validation,10,0.00376125706055817,0.029673116524451364,5,0.5,False
+test,22,0.011268444066110779,0.04708903807267401,11,0.5,False
