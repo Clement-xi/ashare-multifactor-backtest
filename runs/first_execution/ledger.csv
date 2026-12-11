@@ -1,0 +1,12 @@
+﻿section,category,amount,row_type
+cash,initial_cash,1000000.0,component
+cash,executed_buy_notional,-942059.7945,component
+cash,commission,-282.61793835,component
+cash,buy_tax,-0.0,component
+cash,ending_cash,57657.58756165004,total
+equity,initial_equity,1000000.0,component
+equity,commission,-282.61793835,component
+equity,buy_tax,-0.0,component
+equity,slippage,-470.79449999994586,component
+equity,intraday_pnl,6691.999999999998,component
+equity,closing_equity,1005938.5875616501,total
